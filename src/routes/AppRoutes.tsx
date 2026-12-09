@@ -1,54 +1,67 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/routes/ProtectedRoute';
 import { SignInPage } from '@/features/auth/pages/SignInPage';
-import { RegisterPage } from '@/features/auth/pages/RegisterPage';
-import { PasswordResetPage } from '@/features/auth/pages/PasswordResetPage';
-import { AccountDeactivatedPage } from '@/features/auth/pages/AccountDeactivatedPage';
-import { AccessDeniedPage } from '@/features/auth/pages/AccessDeniedPage';
-import { UserManagementPage } from '@/features/users/UserManagementPage';
-import { DocumentsPage } from '@/features/documents/pages/DocumentsPage';
-import { UploadDocumentPage } from '@/features/documents/pages/UploadDocumentPage';
-import { ProjectsPage } from '@/features/projects/pages/ProjectsPage';
-import { ProjectWorkspacePage } from '@/features/projects/pages/ProjectWorkspacePage';
-import { ProjectEnginePage } from '@/features/projects/dynamic/ProjectEnginePage';
-import { RegisterProjectPage } from '@/features/projects/pages/RegisterProjectPage';
-import { RecordActivityPage } from '@/features/projects/pages/RecordActivityPage';
-import { ActivityCalendarPage } from '@/features/projects/pages/ActivityCalendarPage';
-import { FinancePage } from '@/features/finance/pages/FinancePage';
-import { CreateFinancialRequestPage } from '@/features/finance/pages/CreateFinancialRequestPage';
-import { RecordPaymentPage } from '@/features/finance/pages/RecordPaymentPage';
-import { ProcurementPage } from '@/features/procurement/pages/ProcurementPage';
-import { IssuePurchaseOrderPage } from '@/features/procurement/pages/IssuePurchaseOrderPage';
-import { RegisterVendorPage } from '@/features/procurement/pages/RegisterVendorPage';
-import { HrPage } from '@/features/hr/pages/HrPage';
-import { RegisterStaffPage } from '@/features/hr/pages/RegisterStaffPage';
-import { HrDepartmentsPage } from '@/features/hr/pages/HrDepartmentsPage';
-import { HrOnboardingPage } from '@/features/hr/pages/HrOnboardingPage';
-import { HrLeavePage } from '@/features/hr/pages/HrLeavePage';
-import { HrContractsPage } from '@/features/hr/pages/HrContractsPage';
-import { HrPerformancePage } from '@/features/hr/pages/HrPerformancePage';
-import { HrDocumentsPage } from '@/features/hr/pages/HrDocumentsPage';
-import { HrApprovalsPage } from '@/features/hr/pages/HrApprovalsPage';
-import { HrReportsPage } from '@/features/hr/pages/HrReportsPage';
-import { NotificationsPage } from '@/pages/NotificationsPage';
-import { CorrespondencePage } from '@/features/correspondence/pages/CorrespondencePage';
-import { ReportsPage } from '@/features/reporting/pages/ReportsPage';
-import { ProfilePage } from '@/features/profile/ProfilePage';
-import { SettingsPage } from '@/features/settings/SettingsPage';
-import { OrganizationPage } from '@/features/organization/pages/OrganizationPage';
-import { MonitoringEvaluationPage } from '@/features/me/pages/MonitoringEvaluationPage';
-import { ApprovalsPage } from '@/features/approvals/pages/ApprovalsPage';
-import { SampleDashboard } from '@/components/dashboard/SampleDashboard';
-import { ProjectManagerDashboard } from '@/components/dashboard/ProjectManagerDashboard';
-import { DesignSystemPreview } from '@/components/preview/DesignSystemPreview';
-import { FoundationDashboard } from '@/components/FoundationDashboard';
+
+const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const PasswordResetPage = lazy(() => import('@/features/auth/pages/PasswordResetPage').then((m) => ({ default: m.PasswordResetPage })));
+const AccountDeactivatedPage = lazy(() => import('@/features/auth/pages/AccountDeactivatedPage').then((m) => ({ default: m.AccountDeactivatedPage })));
+const AccessDeniedPage = lazy(() => import('@/features/auth/pages/AccessDeniedPage').then((m) => ({ default: m.AccessDeniedPage })));
+const UserManagementPage = lazy(() => import('@/features/users/UserManagementPage').then((m) => ({ default: m.UserManagementPage })));
+const DocumentsPage = lazy(() => import('@/features/documents/pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage })));
+const UploadDocumentPage = lazy(() => import('@/features/documents/pages/UploadDocumentPage').then((m) => ({ default: m.UploadDocumentPage })));
+const ProjectsPage = lazy(() => import('@/features/projects/pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
+const ProjectWorkspacePage = lazy(() => import('@/features/projects/pages/ProjectWorkspacePage').then((m) => ({ default: m.ProjectWorkspacePage })));
+const ProjectEnginePage = lazy(() => import('@/features/projects/dynamic/ProjectEnginePage').then((m) => ({ default: m.ProjectEnginePage })));
+const RegisterProjectPage = lazy(() => import('@/features/projects/pages/RegisterProjectPage').then((m) => ({ default: m.RegisterProjectPage })));
+const RecordActivityPage = lazy(() => import('@/features/projects/pages/RecordActivityPage').then((m) => ({ default: m.RecordActivityPage })));
+const ActivityCalendarPage = lazy(() => import('@/features/projects/pages/ActivityCalendarPage').then((m) => ({ default: m.ActivityCalendarPage })));
+const FinancePage = lazy(() => import('@/features/finance/pages/FinancePage').then((m) => ({ default: m.FinancePage })));
+const CreateFinancialRequestPage = lazy(() => import('@/features/finance/pages/CreateFinancialRequestPage').then((m) => ({ default: m.CreateFinancialRequestPage })));
+const RecordPaymentPage = lazy(() => import('@/features/finance/pages/RecordPaymentPage').then((m) => ({ default: m.RecordPaymentPage })));
+const ProcurementPage = lazy(() => import('@/features/procurement/pages/ProcurementPage').then((m) => ({ default: m.ProcurementPage })));
+const IssuePurchaseOrderPage = lazy(() => import('@/features/procurement/pages/IssuePurchaseOrderPage').then((m) => ({ default: m.IssuePurchaseOrderPage })));
+const RegisterVendorPage = lazy(() => import('@/features/procurement/pages/RegisterVendorPage').then((m) => ({ default: m.RegisterVendorPage })));
+const HrPage = lazy(() => import('@/features/hr/pages/HrPage').then((m) => ({ default: m.HrPage })));
+const RegisterStaffPage = lazy(() => import('@/features/hr/pages/RegisterStaffPage').then((m) => ({ default: m.RegisterStaffPage })));
+const HrDepartmentsPage = lazy(() => import('@/features/hr/pages/HrDepartmentsPage').then((m) => ({ default: m.HrDepartmentsPage })));
+const HrOnboardingPage = lazy(() => import('@/features/hr/pages/HrOnboardingPage').then((m) => ({ default: m.HrOnboardingPage })));
+const HrLeavePage = lazy(() => import('@/features/hr/pages/HrLeavePage').then((m) => ({ default: m.HrLeavePage })));
+const HrContractsPage = lazy(() => import('@/features/hr/pages/HrContractsPage').then((m) => ({ default: m.HrContractsPage })));
+const HrPerformancePage = lazy(() => import('@/features/hr/pages/HrPerformancePage').then((m) => ({ default: m.HrPerformancePage })));
+const HrDocumentsPage = lazy(() => import('@/features/hr/pages/HrDocumentsPage').then((m) => ({ default: m.HrDocumentsPage })));
+const HrApprovalsPage = lazy(() => import('@/features/hr/pages/HrApprovalsPage').then((m) => ({ default: m.HrApprovalsPage })));
+const HrReportsPage = lazy(() => import('@/features/hr/pages/HrReportsPage').then((m) => ({ default: m.HrReportsPage })));
+const NotificationsPage = lazy(() => import('@/pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+const CorrespondencePage = lazy(() => import('@/features/correspondence/pages/CorrespondencePage').then((m) => ({ default: m.CorrespondencePage })));
+const ReportsPage = lazy(() => import('@/features/reporting/pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const ProfilePage = lazy(() => import('@/features/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const OrganizationPage = lazy(() => import('@/features/organization/pages/OrganizationPage').then((m) => ({ default: m.OrganizationPage })));
+const MonitoringEvaluationPage = lazy(() => import('@/features/me/pages/MonitoringEvaluationPage').then((m) => ({ default: m.MonitoringEvaluationPage })));
+const ApprovalsPage = lazy(() => import('@/features/approvals/pages/ApprovalsPage').then((m) => ({ default: m.ApprovalsPage })));
+const SampleDashboard = lazy(() => import('@/components/dashboard/SampleDashboard').then((m) => ({ default: m.SampleDashboard })));
+const ProjectManagerDashboard = lazy(() => import('@/components/dashboard/ProjectManagerDashboard').then((m) => ({ default: m.ProjectManagerDashboard })));
+const DesignSystemPreview = lazy(() => import('@/components/preview/DesignSystemPreview').then((m) => ({ default: m.DesignSystemPreview })));
+const FoundationDashboard = lazy(() => import('@/components/FoundationDashboard').then((m) => ({ default: m.FoundationDashboard })));
+
+const RouteFallback: React.FC = () => (
+  <div className="flex min-h-[50vh] w-full items-center justify-center p-6">
+    <div className="flex flex-col items-center gap-3 text-center">
+      <div className="h-9 w-9 rounded-full border-2 border-slate-200 border-t-[#D68904] animate-spin" />
+      <p className="text-xs font-medium text-slate-500">Loading module...</p>
+    </div>
+  </div>
+);
+
 const AuthenticatedShellLayout: React.FC = () => {
   return (
     <ProtectedRoute>
       <AppShell>
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
       </AppShell>
     </ProtectedRoute>
   );
@@ -56,12 +69,13 @@ const AuthenticatedShellLayout: React.FC = () => {
 
 export const AppRoutes: React.FC = () => {
   return (
-    <Routes>
-      {/* Standalone Authentication & Lifecycle Routes */}
-      <Route path="/login" element={<SignInPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/reset-password" element={<PasswordResetPage />} />
-      <Route path="/account-deactivated" element={<AccountDeactivatedPage />} />
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        {/* Standalone Authentication & Lifecycle Routes */}
+        <Route path="/login" element={<SignInPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/reset-password" element={<PasswordResetPage />} />
+        <Route path="/account-deactivated" element={<AccountDeactivatedPage />} />
 
       {/* Authenticated Application Shell Routes */}
       <Route element={<AuthenticatedShellLayout />}>
@@ -634,6 +648,7 @@ export const AppRoutes: React.FC = () => {
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 };

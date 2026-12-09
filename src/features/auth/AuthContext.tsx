@@ -128,17 +128,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Initialize session on mount
   useEffect(() => {
+    let isMounted = true;
+    let subscription: { unsubscribe: () => void } | null = null;
+
     const initSession = async () => {
       setIsLoading(true);
       if (isSupabaseConfigured) {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session?.user) {
-          await loadUserData(session.user.id, session.user.email || '');
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (isMounted && session?.user) {
+            await loadUserData(session.user.id, session.user.email || '');
+          }
+        } catch (err) {
+          console.warn('Initial Supabase session lookup failed:', err);
         }
 
+        if (!isMounted) return;
+
         // Listen for live Supabase Auth state changes
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(
-          async (event, session) => {
+        const { data } = supabase.auth.onAuthStateChange(
+          (event, session) => {
+            if (!isMounted) return;
             if (event === 'TOKEN_REFRESHED' && !session) {
               setIsSessionExpired(true);
             } else if (event === 'SIGNED_OUT') {
@@ -149,19 +159,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setDepartment(null);
             } else if (session?.user) {
               setIsSessionExpired(false);
-              await loadUserData(session.user.id, session.user.email || '');
+              // Defer database lookups outside Supabase auth callback to avoid lock contention
+              const uid = session.user.id;
+              const uemail = session.user.email || '';
+              setTimeout(() => {
+                if (isMounted) {
+                  void loadUserData(uid, uemail);
+                }
+              }, 0);
             }
           }
         );
+        subscription = data.subscription;
+      }
 
-        setIsLoading(false);
-        return () => subscription.unsubscribe();
-      } else {
+      if (isMounted) {
         setIsLoading(false);
       }
     };
 
-    initSession();
+    void initSession();
+
+    return () => {
+      isMounted = false;
+      subscription?.unsubscribe();
+    };
   }, [loadUserData]);
 
   const dismissSessionExpired = () => setIsSessionExpired(false);

@@ -12,25 +12,29 @@ const resources = {
   },
 };
 
+const getInitialLanguage = (): 'en' | 'sw' => {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const saved = window.localStorage.getItem('baoms_language');
+      if (saved === 'sw' || saved === 'en') {
+        return saved;
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+  return 'en';
+};
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'en',
+    lng: getInitialLanguage(),
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false,
     },
   });
-
-// Clear any stale cached language key from localStorage to keep system on English default
-if (typeof window !== 'undefined' && window.localStorage) {
-  try {
-    window.localStorage.removeItem('baoms_language');
-    window.localStorage.setItem('baoms_language', 'en');
-  } catch (e) {
-    // Ignore storage errors in restricted contexts
-  }
-}
 
 export default i18n;

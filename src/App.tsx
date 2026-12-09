@@ -5,6 +5,7 @@ import { ToastProvider } from '@/lib/ToastContext';
 import { ToastContainer } from '@/components/ui/Toast';
 import { AppRoutes } from '@/routes/AppRoutes';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { useAuth } from '@/features/auth/useAuth';
 import { Analytics } from '@vercel/analytics/react';
 import { useTranslation } from 'react-i18next';
@@ -36,16 +37,18 @@ const SessionExpiredDialog: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <ToastProvider>
-        <AuthProvider>
-          <AppRoutes />
-          <SessionExpiredDialog />
-          <ToastContainer />
-          <Analytics />
-        </AuthProvider>
-      </ToastProvider>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <ToastProvider>
+          <AuthProvider>
+            <AppRoutes />
+            <SessionExpiredDialog />
+            <ToastContainer />
+            <Analytics />
+          </AuthProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 };
 

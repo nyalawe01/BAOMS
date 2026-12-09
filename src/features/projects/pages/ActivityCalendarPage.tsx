@@ -88,7 +88,13 @@ export const ActivityCalendarPage: React.FC = () => {
   // Navigation State
   const [currentDate, setCurrentDate] = useState(() => {
     const qDate = searchParams.get('date');
-    return qDate ? new Date(qDate) : new Date();
+    if (qDate) {
+      const parsed = new Date(qDate);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed;
+      }
+    }
+    return new Date();
   });
   const [viewMode, setViewMode] = useState<CalendarViewMode>('month');
 
@@ -259,7 +265,8 @@ export const ActivityCalendarPage: React.FC = () => {
       isToday: boolean;
     }> = [];
 
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
     // Prev month padding
     for (let i = firstDayOfMonth - 1; i >= 0; i--) {

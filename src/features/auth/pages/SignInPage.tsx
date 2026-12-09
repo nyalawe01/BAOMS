@@ -187,6 +187,7 @@ export const SignInPage: React.FC = () => {
                 className="p-0"
                 onSignIn={handleSignIn}
                 onSignUp={handleSignUp}
+                onSignUpTabClick={() => navigate('/register')}
                 onResetPassword={handleResetPassword}
                 onSuccess={() => navigate(from, { replace: true })}
               />

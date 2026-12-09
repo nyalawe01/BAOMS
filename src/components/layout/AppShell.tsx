@@ -58,7 +58,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#f9fafb] text-[#1f2937] font-sans antialiased">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-[#f9fafb] text-[#1f2937] font-sans antialiased">
       {/* Sidebar: Fixed/docked on left running full height */}
       <Sidebar
         isOpen={isSidebarOpen}

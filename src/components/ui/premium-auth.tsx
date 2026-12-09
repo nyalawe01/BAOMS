@@ -54,6 +54,10 @@ export interface AuthFormProps {
    * Optional real backend password reset handler
    */
   onResetPassword?: (email: string) => Promise<{ success: boolean; error?: string }>;
+  /**
+   * Optional handler invoked when the user switches to the Sign Up tab (e.g., to route to a dedicated registration page)
+   */
+  onSignUpTabClick?: () => void;
 }
 
 export interface FormData {
@@ -179,6 +183,7 @@ export function AuthForm({
   onSignIn,
   onSignUp,
   onResetPassword,
+  onSignUpTabClick,
 }: AuthFormProps) {
   // State
   const [authMode, setAuthMode] = useState<AuthMode>(initialMode);
@@ -233,10 +238,10 @@ export function AuthForm({
       case 'password':
         if (!value) {
           error = 'Password is required';
-        } else if (typeof value === 'string') {
+        } else if (typeof value === 'string' && authMode === 'signup') {
           if (value.length < 8) {
             error = 'Password must be at least 8 characters';
-          } else if (authMode === 'signup') {
+          } else {
             const strength = calculatePasswordStrength(value);
             if (strength.score < 3) {
               error = 'Password is too weak';
@@ -436,16 +441,16 @@ export function AuthForm({
                 aria-label="Email Address"
                 aria-describedby={errors.email ? 'email-error' : undefined}
               />
-              {errors.email && (
-                <p
-                  id="email-error"
-                  className="text-destructive text-xs mt-1 flex items-center gap-1"
-                >
-                  <AlertTriangle className="h-3 w-3" />
-                  {errors.email}
-                </p>
-              )}
             </div>
+            {errors.email && (
+              <p
+                id="email-error"
+                className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+              >
+                <AlertTriangle className="h-3 w-3 shrink-0" />
+                {errors.email}
+              </p>
+            )}
           </div>
 
           <button
@@ -602,16 +607,16 @@ export function AuthForm({
                 aria-label="Full Name"
                 aria-describedby={errors.name ? 'name-error' : undefined}
               />
-              {errors.name && (
-                <p
-                  id="name-error"
-                  className="text-destructive text-xs mt-1 flex items-center gap-1"
-                >
-                  <AlertTriangle className="h-3 w-3" />
-                  {errors.name}
-                </p>
-              )}
             </div>
+            {errors.name && (
+              <p
+                id="name-error"
+                className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+              >
+                <AlertTriangle className="h-3 w-3 shrink-0" />
+                {errors.name}
+              </p>
+            )}
           </div>
         )}
 
@@ -631,16 +636,16 @@ export function AuthForm({
               aria-label="Email Address"
               aria-describedby={errors.email ? 'email-error' : undefined}
             />
-            {errors.email && (
-              <p
-                id="email-error"
-                className="text-destructive text-xs mt-1 flex items-center gap-1"
-              >
-                <AlertTriangle className="h-3 w-3" />
-                {errors.email}
-              </p>
-            )}
           </div>
+          {errors.email && (
+            <p
+              id="email-error"
+              className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+            >
+              <AlertTriangle className="h-3 w-3 shrink-0" />
+              {errors.email}
+            </p>
+          )}
         </div>
 
         <div>
@@ -667,16 +672,16 @@ export function AuthForm({
             >
               {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
             </button>
-            {errors.password && (
-              <p
-                id="password-error"
-                className="text-destructive text-xs mt-1 flex items-center gap-1"
-              >
-                <AlertTriangle className="h-3 w-3" />
-                {errors.password}
-              </p>
-            )}
           </div>
+          {errors.password && (
+            <p
+              id="password-error"
+              className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+            >
+              <AlertTriangle className="h-3 w-3 shrink-0" />
+              {errors.password}
+            </p>
+          )}
           {authMode === 'signup' && (
             <PasswordStrengthIndicator password={formData.password} />
           )}
@@ -707,16 +712,16 @@ export function AuthForm({
               >
                 {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
               </button>
-              {errors.confirmPassword && (
-                <p
-                  id="confirm-password-error"
-                  className="text-destructive text-xs mt-1 flex items-center gap-1"
-                >
-                  <AlertTriangle className="h-3 w-3" />
-                  {errors.confirmPassword}
-                </p>
-              )}
             </div>
+            {errors.confirmPassword && (
+              <p
+                id="confirm-password-error"
+                className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+              >
+                <AlertTriangle className="h-3 w-3 shrink-0" />
+                {errors.confirmPassword}
+              </p>
+            )}
           </div>
         )}
 
@@ -737,16 +742,16 @@ export function AuthForm({
                 aria-label="Phone Number"
                 aria-describedby={errors.phone ? 'phone-error' : undefined}
               />
-              {errors.phone && (
-                <p
-                  id="phone-error"
-                  className="text-destructive text-xs mt-1 flex items-center gap-1"
-                >
-                  <AlertTriangle className="h-3 w-3" />
-                  {errors.phone}
-                </p>
-              )}
             </div>
+            {errors.phone && (
+              <p
+                id="phone-error"
+                className="text-destructive text-xs mt-1.5 flex items-center gap-1"
+              >
+                <AlertTriangle className="h-3 w-3 shrink-0" />
+                {errors.phone}
+              </p>
+            )}
           </div>
         )}
 
@@ -826,10 +831,8 @@ export function AuthForm({
   };
 
   return (
-    <div 
+    <div
       className={cn("p-6", className)}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby="auth-title"
     >
       {/* Success Message */}
@@ -883,6 +886,10 @@ export function AuthForm({
           </button>
           <button
             onClick={() => {
+              if (onSignUpTabClick) {
+                onSignUpTabClick();
+                return;
+              }
               setAuthMode('signup');
               setRegistrationStep('details');
             }}
@@ -911,7 +918,13 @@ export function AuthForm({
             {authMode === 'login' ? "Don't have an account? " : "Already have an account? "}
             <button
               type="button"
-              onClick={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')}
+              onClick={() => {
+                if (authMode === 'login' && onSignUpTabClick) {
+                  onSignUpTabClick();
+                  return;
+                }
+                setAuthMode(authMode === 'login' ? 'signup' : 'login');
+              }}
               className="text-primary hover:text-primary/80 font-medium transition-colors"
             >
               {authMode === 'login' ? 'Sign up' : 'Sign in'}

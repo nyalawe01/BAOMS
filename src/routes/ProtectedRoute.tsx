@@ -21,7 +21,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (isLoading) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-slate-50">
+      <div className="flex h-screen w-full items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4 max-w-xs text-center p-6">
           <div className="relative flex items-center justify-center">
             <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center">
@@ -41,14 +41,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     );
   }
 
+  // Account marked inactive -> Redirect to deactivated page (must precede !isAuthenticated)
+  if (isDeactivated) {
+    return <Navigate to="/account-deactivated" replace />;
+  }
+
   // Not logged in -> Redirect to login
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  // Account marked inactive -> Redirect to deactivated page
-  if (isDeactivated) {
-    return <Navigate to="/account-deactivated" replace />;
   }
 
   // Account awaiting HR or Executive Director approval -> Show Waiting for Approval Dashboard
